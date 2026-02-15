@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Diary - Enjoy & Pipe 💕</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ffb6d9, #ffd6ec);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 550px;
+    margin: 80px auto;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    animation: fadeIn 0.8s ease-in-out;
+    position: relative;
+}
+
+h1 {
+    color: #ff4da6;
+}
+
+p {
+    font-size: 18px;
+    color: #555;
+}
+
+button {
+    background: #ff66b2;
+    border: none;
+    padding: 12px 18px;
+    margin: 10px;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+    position: relative;
+}
+
+button:hover {
+    background: #ff3385;
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    animation: float 4s linear forwards;
+    color: #ff3399;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1;}
+    100% { transform: translateY(-900px); opacity: 0;}
+}
+
+img {
+    width: 120px;
+    margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+    <h1>Our Diary 💕</h1>
+    <p>Enjoy & Pipe</p>
+    <p>We have known each other for more than 10 years already...</p>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <br>
+    <button onclick="nextPage(2)">Open Our Story</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container hidden" id="page2">
+    <p>Do you remember where we first met?</p>
+    <button onclick="answer(3,'talktalk')">TalkTalk</button>
+    <button onclick="answer(3,'tinder')">Tinder</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="container hidden" id="page3">
+    <p>We started talking and played golf together ⛳</p>
+    <p>Our first golf course?</p>
+    <button onclick="answer(4,'green')">Green Valley</button>
+    <button onclick="answer(4,'dynasty')">Dynasty</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="container hidden" id="page4">
+    <p>We ate sushi and became official on...</p>
+    <button onclick="answer(5,'june')">6 June</button>
+    <button onclick="answer(5,'july')">6 July</button>
+</div>
+
+<!-- PAGE 5 LOVE CONFESSION -->
+<div class="container hidden" id="page5">
+    <h1>I lovee you so much 💕</h1>
+    <p>Every single day and forever and ever 🥰</p>
+    <p>Will you be my valentines? 💘</p>
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+    <br>
+    <button onclick="finalYes()">Yes 💖</button>
+    <button id="noBtn" onmouseover="runAway()">No 😜</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="container hidden" id="page6">
+    <h1>Pipe is the Best BF Forever 💕</h1>
+    <p>Love youuuu, kiss kiss 💋</p>
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+</div>
+
+<script>
+let score = 0;
+
+function nextPage(page){
+    document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+    document.getElementById('page'+page).classList.remove('hidden');
+}
+
+function answer(next, choice){
+    if(choice === 'talktalk' || choice === 'green' || choice === 'june'){
+        score++;
+    }
+
+    if(next === 5){
+        nextPage(5);
+    } else {
+        nextPage(next);
+    }
+}
+
+function runAway(){
+    let btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 300 + "px";
+    btn.style.top = Math.random() * 200 + "px";
+}
+
+function finalYes(){
+    nextPage(6);
+    for(let i=0;i<50;i++){
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>
